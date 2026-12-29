@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทายนิสัย 4 สไตล์ - สีที่ชอบ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+    body {
+      margin: 0; padding: 20px;
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      min-height: 100vh; color: #333;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-bottom: 24px;
+    }
+    nav a {
+      text-decoration: none; background: #fff; color: #444;
+      padding: 10px 18px; border-radius: 30px; font-weight: 400;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: #6c5ce7; color: #fff; transform: translateY(-2px);
+    }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { margin: 0 0 8px; font-size: 2rem; color: #2d3436; }
+    header p { margin: 0; color: #444; }
+    .card-box {
+      background: rgba(255,255,255,0.92); border-radius: 20px;
+      padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .btn-choice {
+      border: 2px solid #f1f2f6; background: #fff; border-radius: 16px;
+      padding: 16px 10px; font-size: 1rem; cursor: pointer;
+      transition: 0.2s; font-weight: 600; color: #2d3436;
+    }
+    .btn-choice:hover {
+      border-color: #6c5ce7; background: #f5f3ff; transform: translateY(-3px);
+    }
+    .btn-choice span { display: block; font-size: 2rem; margin-bottom: 6px; }
+    .result-box {
+      margin-top: 22px; padding: 20px; border-radius: 16px;
+      background: #f5f3ff; border-left: 6px solid #6c5ce7;
+      display: none; animation: fadeIn 0.3s ease;
+    }
+    .result-box h3 { margin: 0 0 8px; font-size: 1.3rem; color: #5f27cd; }
+    .result-box p { margin: 0; line-height: 1.6; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    footer { text-align: center; margin-top: 28px; font-size: 0.9rem; color: #444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">🩸 กรุ๊ปเลือด (หน้าแรก)</a>
+      <a href="zodiac.html">🔥 4 ธาตุราศี</a>
+      <a href="color.html" class="active">🎨 สีที่ชอบ</a>
+      <a href="birthday.html">🎂 วันเกิด</a>
+    </nav>
+
+    <header>
+      <h1>🎨 ทายนิสัยจากสีที่ชอบ 🎨</h1>
+      <p>สีโปรดบอกตัวตนได้มากกว่าที่คิด เลือกสีที่ใช่ที่สุดเลย!</p>
+    </header>
+
+    <div class="card-box">
+      <h2 style="text-align:center; margin-top:0;">🌈 คุณชอบสีอะไรมากที่สุด?</h2>
+      <div class="grid">
+        <button class="btn-choice" onclick="showResult('red')"><span>❤️</span>สีแดง</button>
+        <button class="btn-choice" onclick="showResult('blue')"><span>💙</span>สีฟ้า / น้ำเงิน</button>
+        <button class="btn-choice" onclick="showResult('green')"><span>💚</span>สีเขียว</button>
+        <button class="btn-choice" onclick="showResult('yellow')"><span>💛</span>สีเหลือง</button>
+        <button class="btn-choice" onclick="showResult('purple')"><span>💜</span>สีม่วง</button>
+        <button class="btn-choice" onclick="showResult('black')"><span>🖤</span>สีดำ</button>
+      </div>
+
+      <div id="result" class="result-box">
+        <h3 id="res-title"></h3>
+        <p id="res-desc"></p>
+      </div>
+    </div>
+
+    <footer>ทำเพื่อความสนุกสนาน • โปรเจกต์กลุ่ม "เว็บทายนิสัย 4 สไตล์"</footer>
+  </div>
+
+  <script>
+    const data = {
+      red: {
+        title: "❤️ สีแดง — สายลุย มั่นใจ เต็มไปด้วยแพสชัน",
+        desc: "เป็นคนกล้าแสดงออก มีพลังงานสูง ชอบเป็นคนริเริ่มทำสิ่งใหม่ๆ รักแรงเกลียดแรง จริงใจและไม่ชอบความอ้อมค้อม"
+      },
+      blue: {
+        title: "💙 สีฟ้า / น้ำเงิน — สายชิลล์ ใจเย็น น่าคบหา",
+        desc: "รักความสงบ มีเหตุผล และซื่อสัตย์ต่อความรู้สึกตัวเอง อยู่ด้วยแล้วสบายใจ เป็นเหมือนเซฟโซนของเพื่อนๆ ในกลุ่ม"
+      },
+      green: {
+        title: "💚 สีเขียว — สายฮีลใจ รักธรรมชาติ ปรับตัวเก่ง",
+        desc: "เป็นคนใจดี มองโลกตามความเป็นจริง ชอบช่วยเหลือคนอื่นแบบไม่หวังผลตอบแทน ให้ความสำคัญกับความสมดุลในชีวิต"
+      },
+      yellow: {
+        title: "💛 สีเหลือง — สายสดใส อารมณ์ดี ไอเดียเยอะ",
+        desc: "มองโลกในแง่บวก ชอบสร้างเสียงหัวเราะให้คนรอบข้าง สมองแล่นไว ขี้สงสัยและชอบเรียนรู้เรื่องสนุกๆ ใหม่อยู่เสมอ"
+      },
+      purple: {
+        title: "💜 สีม่วง — สายครีเอทีฟ ลึกลับ มีเอกลักษณ์",
+        desc: "มีรสนิยมดี ช่างฝัน และคิดไม่เหมือนใคร ชอบใช้เวลาทบทวนตัวเอง เป็นคนที่มีเสน่ห์น่าค้นหามากๆ"
+      },
+      black: {
+        title: "🖤 สีดำ — สายเท่ สุขุม รักความเป็นส่วนตัว",
+        desc: "ภายนอกอาจดูเข้าถึงยากหรือจริงจัง แต่จริงๆ เป็นคนอ่อนไหวและใส่ใจรายละเอียดเก่งมาก มีสไตล์ชัดเจนไม่ตามกระแส"
+      }
+    };
+
+    function showResult(type) {
+      document.getElementById('res-title').textContent = data[type].title;
+      document.getElementById('res-desc').textContent = data[type].desc;
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
