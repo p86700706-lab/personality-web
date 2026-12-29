@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทายนิสัย 4 ธาตุราศี</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eee3ff, #e4d2ff);
+    color: #493568;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #7545a8, #b58add);
+    color: white;
+    border-radius: 0 0 35px 35px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+main h2 {
+    color: #7545a8;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #c8b2df;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin-bottom: 18px;
+}
+
+button {
+    background: #9364c1;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #68418f;
+}
+
+#result {
+    background: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #c8b2df;
+    line-height: 1.8;
+}
+
+#result h2 {
+    color: #7545a8;
+}
+
+footer {
+    text-align: center;
+    background: #7545a8;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔮 ทายนิสัย 4 ธาตุราศี</h1>
+    <p>ค้นหาตัวตนของคุณจากธาตุประจำราศี</p>
+</header>
+
+<main>
+    <h2>✨ คุณเป็นคนธาตุอะไร?</h2>
+    <p>เลือกธาตุที่ตรงกับราศีของคุณ แล้วมาดูนิสัยกันเลย!</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🔥</div>
+            <h2>ธาตุไฟ</h2>
+            <p>ราศีเมษ สิงห์ ธนู</p>
+            <button onclick="showResult('fire')">ดูคำทำนาย</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌱</div>
+            <h2>ธาตุดิน</h2>
+            <p>ราศีพฤษภ กันย์ มังกร</p>
+            <button onclick="showResult('earth')">ดูคำทำนาย</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌬️</div>
+            <h2>ธาตุลม</h2>
+            <p>ราศีเมถุน ตุลย์ กุมภ์</p>
+            <button onclick="showResult('air')">ดูคำทำนาย</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💧</div>
+            <h2>ธาตุน้ำ</h2>
+            <p>ราศีกรกฎ พิจิก มีน</p>
+            <button onclick="showResult('water')">ดูคำทำนาย</button>
+        </div>
+
+    </div>
+
+    <div id="result">
+        <h2>💜 คำทำนายของคุณจะแสดงตรงนี้</h2>
+        <p>ลองเลือกธาตุด้านบนดูนะ</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>🔮 เว็บทายนิสัย 4 ธาตุ | จัดทำเพื่อความบันเทิง 💜</p>
+</footer>
+
+<script>
+function showResult(type) {
+
+    let title = "";
+    let detail = "";
+
+    if (type === "fire") {
+        title = "🔥 ธาตุไฟ";
+        detail = "คุณเป็นคนร่าเริง กล้าคิด กล้าทำ มีความมั่นใจสูง ชอบความท้าทาย เป็นคนมีพลังและไม่ยอมแพ้ง่าย ๆ แต่บางครั้งอาจใจร้อนไปนิด";
+    }
+
+    else if (type === "earth") {
+        title = "🌱 ธาตุดิน";
+        detail = "คุณเป็นคนใจเย็น มีความรับผิดชอบ รอบคอบ และอดทน เป็นคนจริงใจและไว้ใจได้ แต่บางครั้งอาจดื้อและไม่ค่อยชอบการเปลี่ยนแปลง";
+    }
+
+    else if (type === "air") {
+        title = "🌬️ ธาตุลม";
+        detail = "คุณเป็นคนช่างพูด ชอบเข้าสังคม มีความคิดสร้างสรรค์ เรียนรู้สิ่งใหม่ได้ดี แต่บางครั้งอาจคิดมากและเบื่อง่าย";
+    }
+
+    else if (type === "water") {
+        title = "💧 ธาตุน้ำ";
+        detail = "คุณเป็นคนอ่อนโยน ใส่ใจความรู้สึกของคนอื่น มีความเห็นอกเห็นใจและโรแมนติก แต่บางครั้งก็อ่อนไหวและคิดมาก";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h2>" + title + "</h2>" +
+        "<p>" + detail + "</p>" +
+        "<p>💜 นี่เป็นคำทำนายเพื่อความบันเทิงนะ</p>";
+}
+</script>
+
+</body>
+</html>
+```
