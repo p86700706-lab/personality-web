@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Personality</title>
+
+    <!-- ฟอนต์ Sarabun -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Sarabun', sans-serif;
+            background: #f5f0fa;
+            color: #443750;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #80649b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #cbb4df, #ead6eb);
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .banner h1 {
+            margin: 0;
+            color: #543c6b;
+            font-size: 32px;
+        }
+
+        .banner p {
+            margin-bottom: 0;
+            color: #665276;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #d9cce5;
+        }
+
+        h2 {
+            color: #80649b;
+            text-align: center;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbb4df;
+            border-radius: 10px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 18px;
+            background: #9275ae;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #73558f;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f3fc;
+            border-radius: 12px;
+            line-height: 1.9;
+        }
+
+        #result h2 {
+            border-bottom: 2px solid #d9c5e9;
+            padding-bottom: 10px;
+        }
+
+        .day {
+            background: #f5effa;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 5px solid #aa8bc5;
+        }
+
+        footer {
+            background: #80649b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>PERSONALITY TEST</header>
+
+    <section class="banner">
+        <h1>🎂 Birthday Personality</h1>
+        <p>ค้นหาบุคลิกภาพของคุณจากวันเกิดทั้ง 7 วัน</p>
+    </section>
+
+    <div class="container">
+        <h2>🌷 ทายนิสัยจากวันเกิด</h2>
+
+        <p>เลือกวันเกิดของคุณเพื่อค้นหาบุคลิกภาพ</p>
+
+        <select id="birthday">
+            <option value="">-- กรุณาเลือกวันเกิด --</option>
+            <option value="sunday">วันอาทิตย์</option>
+            <option value="monday">วันจันทร์</option>
+            <option value="tuesday">วันอังคาร</option>
+            <option value="wednesday">วันพุธ</option>
+            <option value="thursday">วันพฤหัสบดี</option>
+            <option value="friday">วันศุกร์</option>
+            <option value="saturday">วันเสาร์</option>
+        </select>
+
+        <button onclick="ทำนายนิสัย()">ทำนายนิสัยของฉัน ✨</button>
+
+        <div id="result">
+            <p style="text-align:center;">
+                ผลการทำนายจะแสดงที่นี่ 💜
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>💜 บุคลิกภาพทั้ง 7 วัน</h2>
+
+        <div class="day">
+            <b>☀️ วันอาทิตย์</b><br>
+            เป็นคนมั่นใจ กล้าคิดกล้าทำ มีความเป็นผู้นำ
+        </div>
+
+        <div class="day">
+            <b>🌙 วันจันทร์</b><br>
+            เป็นคนอ่อนโยน ใจดี ชอบช่วยเหลือผู้อื่น
+        </div>
+
+        <div class="day">
+            <b>🔥 วันอังคาร</b><br>
+            เป็นคนกล้าหาญ มีพลัง และรักความท้าทาย
+        </div>
+
+        <div class="day">
+            <b>🌿 วันพุธ</b><br>
+            เป็นคนฉลาด ช่างพูด มีไหวพริบดี
+        </div>
+
+        <div class="day">
+            <b>📚 วันพฤหัสบดี</b><br>
+            เป็นคนมีเหตุผล สุขุม และชอบเรียนรู้
+        </div>
+
+        <div class="day">
+            <b>🌸 วันศุกร์</b><br>
+            เป็นคนร่าเริง มีเสน่ห์ และรักความสวยงาม
+        </div>
+
+        <div class="day">
+            <b>⭐ วันเสาร์</b><br>
+            เป็นคนอดทน จริงจัง และมีความรับผิดชอบ
+        </div>
+    </div>
+
+    <footer>
+        Birthday Personality © 2026
+        <p>คำทำนายนี้จัดทำขึ้นเพื่อความบันเทิง</p>
+        <a href="index.html">กลับสู่หน้าหลัก</a>
+    </footer>
+
+    <script>
+        function ทำนายนิสัย() {
+
+            let day = document.getElementById("birthday").value;
+            let result = document.getElementById("result");
+
+            if (day == "") {
+                result.innerHTML = "<p>กรุณาเลือกวันเกิดก่อนนะคะ 💜</p>";
+            }
+
+            else if (day == "sunday") {
+                result.innerHTML = `
+                    <h2>☀️ คนเกิดวันอาทิตย์</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนมั่นใจ กล้าคิดกล้าตัดสินใจ มีความเป็นผู้นำ</p>
+                    <p><b>จุดเด่น:</b> มีความรับผิดชอบ มุ่งมั่น และไม่ยอมแพ้ง่าย ๆ</p>
+                    <p><b>การเข้าสังคม:</b> ชอบเป็นคนริเริ่มกิจกรรมและมีเพื่อนหลากหลาย</p>
+                    <p><b>ความรัก:</b> จริงใจ ชอบดูแลคนที่รัก และต้องการความชัดเจน</p>
+                `;
+            }
+
+            else if (day == "monday") {
+                result.innerHTML = `
+                    <h2>🌙 คนเกิดวันจันทร์</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนอ่อนโยน ใจดี และมีความละเอียดอ่อน</p>
+                    <p><b>จุดเด่น:</b> รับฟังผู้อื่นเก่ง มีน้ำใจ และเข้าใจความรู้สึกคนอื่น</p>
+                    <p><b>การเข้าสังคม:</b> เป็นมิตร เข้ากับคนง่าย และชอบช่วยเหลือเพื่อน</p>
+                    <p><b>ความรัก:</b> เอาใจใส่และให้ความสำคัญกับความรู้สึก</p>
+                `;
+            }
+
+            else if (day == "tuesday") {
+                result.innerHTML = `
+                    <h2>🔥 คนเกิดวันอังคาร</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนกล้าหาญ ตรงไปตรงมา และมีพลังในการทำสิ่งต่าง ๆ</p>
+                    <p><b>จุดเด่น:</b> มีความพยายาม ชอบความท้าทาย และไม่กลัวอุปสรรค</p>
+                    <p><b>การเข้าสังคม:</b> สนุกสนาน กล้าแสดงออก และชอบทำกิจกรรม</p>
+                    <p><b>ความรัก:</b> จริงจัง ซื่อสัตย์ และชอบแสดงความรู้สึกอย่างตรงไปตรงมา</p>
+                `;
+            }
+
+            else if (day == "wednesday") {
+                result.innerHTML = `
+                    <h2>🌿 คนเกิดวันพุธ</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนช่างคิด ช่างพูด และมีไหวพริบดี</p>
+                    <p><b>จุดเด่น:</b> เรียนรู้เร็ว แก้ปัญหาเก่ง และปรับตัวได้ดี</p>
+                    <p><b>การเข้าสังคม:</b> พูดคุยสนุก มีมนุษยสัมพันธ์ดี และชอบพบปะผู้คน</p>
+                    <p><b>ความรัก:</b> ชอบพูดคุยและต้องการคนที่เข้าใจกัน</p>
+                `;
+            }
+
+            else if (day == "thursday") {
+                result.innerHTML = `
+                    <h2>📚 คนเกิดวันพฤหัสบดี</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนสุขุม มีเหตุผล และชอบวางแผน</p>
+                    <p><b>จุดเด่น:</b> มีความรับผิดชอบ ตั้งใจเรียนรู้ และให้คำปรึกษาได้ดี</p>
+                    <p><b>การเข้าสังคม:</b> เป็นผู้ฟังที่ดี มีเพื่อนที่สนิทและไว้ใจได้</p>
+                    <p><b>ความรัก:</b> ให้ความสำคัญกับความมั่นคงและความเข้าใจ</p>
+                `;
+            }
+
+            else if (day == "friday") {
+                result.innerHTML = `
+                    <h2>🌸 คนเกิดวันศุกร์</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนร่าเริง อารมณ์ดี และมีความคิดสร้างสรรค์</p>
+                    <p><b>จุดเด่น:</b> มีเสน่ห์ ชอบศิลปะ และมองเห็นความสวยงามรอบตัว</p>
+                    <p><b>การเข้าสังคม:</b> เป็นมิตร ชอบพูดคุย และสร้างบรรยากาศที่ดี</p>
+                    <p><b>ความรัก:</b> โรแมนติก ใส่ใจรายละเอียด และชอบความอบอุ่น</p>
+                `;
+            }
+
+            else if (day == "saturday") {
+                result.innerHTML = `
+                    <h2>⭐ คนเกิดวันเสาร์</h2>
+                    <p><b>นิสัยส่วนตัว:</b> เป็นคนจริงจัง รอบคอบ และรักความเป็นส่วนตัว</p>
+                    <p><b>จุดเด่น:</b> อดทน มีความพยายาม และรับผิดชอบต่อหน้าที่</p>
+                    <p><b>การเข้าสังคม:</b> อาจไม่พูดมากในตอนแรก แต่เป็นเพื่อนที่ไว้ใจได้</p>
+                    <p><b>ความรัก:</b> จริงใจ ใช้เวลาในการเรียนรู้ และให้ความสำคัญกับความซื่อสัตย์</p>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
