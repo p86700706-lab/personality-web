@@ -2,22 +2,34 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>ทายนิสัย</title>
-    <link rel="stylesheet" href="style.css">
+    <title>ทายนิสัย 4 สไตล์ - กรุ๊ปเลือด</title>
+    <style>
+        @import url('https://googleapis.com');
+        body { font-family: 'Prompt', sans-serif; margin: 0; background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); min-height: 100vh; color: #333; }
+        nav { background: rgba(255,255,255,0.8); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav a { text-decoration: none; color: #4f46e5; background: white; padding: 8px 16px; border-radius: 20px; margin: 0 5px; font-weight: bold; display: inline-block; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        nav a.active { background: #6366f1; color: white; }
+        .container { max-width: 700px; margin: 40px auto; background: rgba(255,255,255,0.9); padding: 30px; border-radius: 24px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    </style>
 </head>
 <body>
     <nav>
-        <a href="index.html">🩸 กรุ๊ปเลือด</a>
-        <a href="zodiac.html">🔥 ราศี</a>
+        <a href="index.html" class="active">🩸 กรุ๊ปเลือด (หน้าแรก)</a>
+        <a href="zodiac.html">🔥 4 ธาตุราศี</a>
         <a href="color.html">🎨 สีที่ชอบ</a>
-        <a href="birthday.html">📅 วันเกิด</a>
+        <a href="birthday.html">🎂 วันเกิด</a>
     </nav>
     <div class="container">
-        <h1>🩸 ทายนิสัยกรุ๊ปเลือด</h1>
-        <div class="card"><h3>กรุ๊ป A</h3><p>สายเป๊ะ รอบคอบ วางแผนเก่ง</p></div>
-        <div class="card"><h3>กรุ๊ป B</h3><p>สายชิล รักอิสระ ไอเดียเยอะ</p></div>
-        <div class="card"><h3>กรุ๊ป O</h3><p>สายลุย เฟรนด์ลี่ มีความเป็นผู้นำ</p></div>
-        <div class="card"><h3>กรุ๊ป AB</h3><p>สายติสท์ โลกส่วนตัวสูง คาดเดายาก</p></div>
+        <h1>🩸 ทายนิสัยจากกรุ๊ปเลือด</h1>
+        <p>เลือกดูลักษณะนิสัยตามกรุ๊ปเลือดของคุณได้เลย!</p>
+        <div class="grid">
+            <div class="card"><h3>🅰️ กรุ๊ป A</h3><p>สายเป๊ะ รอบคอบ วางแผนเก่ง ใส่ใจรายละเอียด</p></div>
+            <div class="card"><h3>🅱️ กรุ๊ป B</h3><p>สายชิล รักอิสระ ไอเดียเยอะ เป็นตัวของตัวเอง</p></div>
+            <div class="card"><h3>🅾️ กรุ๊ป O</h3><p>สายลุย เฟรนด์ลี่ มีความเป็นผู้นำ ใจกว้าง</p></div>
+            <div class="card"><h3>🆎 กรุ๊ป AB</h3><p>สายติสท์ โลกส่วนตัวสูง ฉลาด คาดเดายาก</p></div>
+        </div>
     </div>
 </body>
 </html>
